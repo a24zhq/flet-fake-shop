@@ -94,8 +94,11 @@ class AuthController(FletXController):
         self.set_loading(True)
         success = False
 
+        print(f"login info: {creds}")
+
         try:
             res = self.authService.login(creds)
+            print(f"login resp: {res}")
 
             if res.ok:
                 # Then save tokens

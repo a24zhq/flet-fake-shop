@@ -35,31 +35,33 @@ from app.utils import show_snackbar
     form_fields = {
         'phone': 'rx_phone',
         'password': 'rx_password',
+        'email': 'rx_email',
+        
     },
     validation_rules = {
         # 'phone': 'validate_email',
-        'password': [
-            FormFieldValidationRule(
-                validate_fn = lambda value: not len(value) < 5,
-                err_message = 'Password must be at least 8 characters long.'
-            ),
-            FormFieldValidationRule(
-                validate_fn = lambda value: re.search(r"[A-Z]", value),
-                err_message = 'Password must contain at least one uppercase letter.'
-            ),
-            FormFieldValidationRule(
-                validate_fn = lambda value: re.search(r"[a-z]", value),
-                err_message = 'Password must contain at least one lowercase letter.'
-            ),
-            FormFieldValidationRule(
-                validate_fn = lambda value: re.search(r"[0-9]", value),
-                err_message = 'Password must contain at least one number.'
-            ),
-            FormFieldValidationRule(
-                validate_fn = lambda value: re.search(r"[!@#$%^&*(),.?\":{}|<>]", value),
-                err_message = 'Password must contain at least one special character (!@#$%^&* etc.).'
-            ),
-        ]
+        # 'password': [
+        #     FormFieldValidationRule(
+        #         validate_fn = lambda value: not len(value) < 5,
+        #         err_message = 'Password must be at least 8 characters long.'
+        #     ),
+        #     FormFieldValidationRule(
+        #         validate_fn = lambda value: re.search(r"[A-Z]", value),
+        #         err_message = 'Password must contain at least one uppercase letter.'
+        #     ),
+        #     FormFieldValidationRule(
+        #         validate_fn = lambda value: re.search(r"[a-z]", value),
+        #         err_message = 'Password must contain at least one lowercase letter.'
+        #     ),
+        #     FormFieldValidationRule(
+        #         validate_fn = lambda value: re.search(r"[0-9]", value),
+        #         err_message = 'Password must contain at least one number.'
+        #     ),
+        #     FormFieldValidationRule(
+        #         validate_fn = lambda value: re.search(r"[!@#$%^&*(),.?\":{}|<>]", value),
+        #         err_message = 'Password must contain at least one special character (!@#$%^&* etc.).'
+        #     ),
+        # ]
     },
     on_submit = 'perform_login',  # lambda form: print(f"Submitted Form: {form.get_values()}"),
     on_submit_failed = 'process_errors',
@@ -84,6 +86,9 @@ class Loginform(Column):    # 🧩 You can replace ft.Container with any other F
         # Reactive Properties
         self.rx_phone = RxStr("")
         self.rx_password = RxStr("")
+        self.rx_email = RxStr("")
+
+
         self.rx_is_valid = RxBool(False)
         self.obscured = RxBool(True)
         self.form_errors = RxDict({})
@@ -138,12 +143,21 @@ class Loginform(Column):    # 🧩 You can replace ft.Container with any other F
         # Call on_submit callback
         if form.is_valid:
             from_values = form.get_values()
+
+            print(f"form input: {from_values}")
+
+
             res = self.authController.login(
                 LoginInfo(
-                    phone_number = '+228' + from_values.get('phone', ''),
-                    password = from_values.get('password', '')
+                    # phone_number = '+228' + from_values.get('phone', ''),
+                    phone_number = from_values.get('phone', ''),
+                    password = from_values.get('password', 'admin'),
+                    email= from_values.get('email', 'admin@test.com'),
+                    username= from_values.get('username', 'admin')
                 )
             )
+
+            print(f"login result: {res}")
 
             if not res:
                 # If login failed, show error
@@ -209,6 +223,44 @@ class Loginform(Column):    # 🧩 You can replace ft.Container with any other F
                     icon = Icons.PHONE_ANDROID_OUTLINED
                 ),
             ),
+
+
+
+            # Email field content
+            Text(
+                "Email",
+                size = 14,
+                color = Colors.ON_SURFACE_VARIANT,
+                weight = FontWeight.BOLD
+            ),
+            Container(
+                height = 60,
+                padding = 10,
+                border_radius = 15,
+                bgcolor = Colors.SURFACE, #"#0f2f96c3",
+
+                # Content
+                content = FromTextField(
+                    # Reactives
+                    rx_value = self.rx_email,
+                    rx_password = self.obscured,
+
+                    # TextField Attributes
+                    hint_text = "example@example.com",
+                    expand = True,
+                    filled = False,
+                    bgcolor = Colors.TRANSPARENT,
+                    focused_bgcolor = Colors.TRANSPARENT,
+
+                    # Border
+                    border_radius = 15,
+                    border = InputBorder.NONE,
+                    # Decoration
+                    icon = Icons.EMAIL_OUTLINED
+                ),
+            ),
+
+   
 
             # Password field
             Text(

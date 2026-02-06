@@ -44,6 +44,8 @@ class OnboardingPage(FletXPage):
     def on_init(self):
         """Hook called when OnboardingPage in initialized"""
 
+        print(f"🚗 OnboardingPage initialized Start")
+
         # Watch animation end and change page
         self.watch(
             self.categoryController._is_loading,
@@ -123,6 +125,10 @@ class OnboardingPage(FletXPage):
         # Orders
         self.order_controller.all()
 
+
+
+        print(f"🚗 OnboardingPage initialized End")
+
     def on_destroy(self):
         """Hook called when OnboardingPage will be unmounted."""
 
@@ -132,8 +138,16 @@ class OnboardingPage(FletXPage):
         """Navigates to login if user is not logged in else get home page."""
 
         logged_in: bool = self.page_instance.client_storage.get('logged_in') or False
+
+        print(f"login status: {logged_in}")
+
+
         # navigate to login screen if not logged in
         url = '/login' if not logged_in else '/home'
+
+        print(f"URL navigate to: {url}")
+
+
         navigate(url) 
 
     def build(self)-> Control:

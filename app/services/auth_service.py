@@ -18,6 +18,8 @@ class AuthService(FletXService):
     def __init__(self, *args, **kwargs):
         self.base_url = "http://localhost:10000"
 
+        print(f"host url: {self.base_url}")
+
         # Init base class
         super().__init__(
             http_client = HTTPClient(
@@ -66,7 +68,7 @@ class AuthService(FletXService):
             'password': cred.password
         }
 
-        # Make request
+        # Make request TODO X: 
         return self.http_client.post(
             endpoint = '/auth/login',
             json_data = payload,

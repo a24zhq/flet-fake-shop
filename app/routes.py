@@ -24,7 +24,7 @@ from .pages import (
 routes = [
     {
         'path': '/',
-        'component': OnboardingPage,
+        'component': store.AccountPage, # OnboardingPage # todo x: fix here!!!!
     },
 
     # AUTHENTICATION URLS
